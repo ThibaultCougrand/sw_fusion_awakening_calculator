@@ -1,0 +1,24 @@
+import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+// ignore: depend_on_referenced_packages
+import 'package:flutter_web_plugins/url_strategy.dart';
+import 'package:go_router/go_router.dart';
+import 'package:intl/date_symbol_data_local.dart';
+import 'package:intl/intl.dart';
+import 'package:sw_fusion_awakening_calculator/src/app.dart';
+
+void main() async {
+  WidgetsFlutterBinding.ensureInitialized();
+
+  ///* Permet d'enlever le '#' dans les URL version web
+  usePathUrlStrategy();
+
+  ///* Permet de changer l'URL quand on utilise des push / pushNamed
+  GoRouter.optionURLReflectsImperativeAPIs = true;
+
+  ///* Initialisation de la région pour INTL
+  initializeDateFormatting('fr_FR', null);
+  Intl.defaultLocale = "fr_FR";
+
+  runApp(const ProviderScope(child: MyApp()));
+}
