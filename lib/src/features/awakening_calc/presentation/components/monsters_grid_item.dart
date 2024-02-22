@@ -2,23 +2,28 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:sw_fusion_awakening_calculator/src/features/awakening_calc/application/providers/awakening_calc_providers.dart';
 import 'package:sw_fusion_awakening_calculator/src/features/awakening_calc/domain/monster/monster.dart';
+import 'package:sw_fusion_awakening_calculator/src/features/awakening_calc/domain/monster/monster_list.dart';
 
-class AddMonstersGridItem extends ConsumerWidget {
-  const AddMonstersGridItem({
+class MonstersGridItem extends ConsumerWidget {
+  const MonstersGridItem({
     super.key,
     required this.imagePath,
     required this.monster,
+    required this.isHome,
   });
 
   final String imagePath;
   final Monster monster;
+  final bool isHome;
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    final number = ref
-        .watch(monsterSelectedListProvider)
-        .where((e) => e == monster)
-        .length;
+    final number = isHome
+        ? ref.watch(monsterListProvider).where((e) => e == monster).length
+        : ref
+            .watch(monsterSelectedListProvider)
+            .where((e) => e == monster)
+            .length;
 
     return Stack(
       children: [
@@ -50,9 +55,13 @@ class AddMonstersGridItem extends ConsumerWidget {
             left: 3,
             child: GestureDetector(
               onTap: () {
-                ref
-                    .read(monsterSelectedListProvider.notifier)
-                    .deleteMonster(monster);
+                if (isHome) {
+                  ref.read(monsterListProvider.notifier).deleteMonster(monster);
+                } else {
+                  ref
+                      .read(monsterSelectedListProvider.notifier)
+                      .deleteMonster(monster);
+                }
               },
               child: Container(
                 height: 25,
@@ -71,13 +80,41 @@ class AddMonstersGridItem extends ConsumerWidget {
               ),
             ),
           ),
+        if (number > 0 && isHome)
+          Positioned(
+            bottom: 3,
+            left: 3,
+            child: GestureDetector(
+              onTap: () {
+                ref.read(monsterListProvider.notifier).addMonster(monster);
+              },
+              child: Container(
+                height: 25,
+                width: 25,
+                decoration: BoxDecoration(
+                  color: Colors.black87,
+                  borderRadius: BorderRadius.circular(50),
+                ),
+                child: const Center(
+                  child: Icon(
+                    Icons.add_rounded,
+                    size: 18,
+                    color: Colors.white,
+                  ),
+                ),
+              ),
+            ),
+          ),
         Padding(
           padding: const EdgeInsets.all(10),
           child: GestureDetector(
             onTap: () {
-              ref
-                  .read(monsterSelectedListProvider.notifier)
-                  .addMonster(monster);
+              if (isHome) {
+              } else {
+                ref
+                    .read(monsterSelectedListProvider.notifier)
+                    .addMonster(monster);
+              }
             },
             child: Image.asset(
               imagePath,

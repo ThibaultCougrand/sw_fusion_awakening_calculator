@@ -25,4 +25,19 @@ class MonsterList extends _$MonsterList {
     }
     state = MonsterSorts.byId(list: stateCopy).result;
   }
+
+  void addMonster(Monster monster) {
+    final stateCopy = state;
+    stateCopy.add(monster);
+    state = MonsterSorts.byId(list: stateCopy).result;
+  }
+
+  void deleteMonster(Monster monster) {
+    final stateCopy = state;
+    final index = stateCopy.indexOf(monster);
+    if (!index.isNegative) {
+      stateCopy.removeAt(index);
+    }
+    state = MonsterSorts.byId(list: stateCopy).result;
+  }
 }

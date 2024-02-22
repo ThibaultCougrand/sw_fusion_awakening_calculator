@@ -6,7 +6,7 @@ part of 'monster_list.dart';
 // RiverpodGenerator
 // **************************************************************************
 
-String _$monsterListHash() => r'f814b63cd8b7c108518275bb43263d18ceb51905';
+String _$monsterListHash() => r'b241e0de694b39aa398516f1aa061e809c96a950';
 
 /// See also [MonsterList].
 @ProviderFor(MonsterList)

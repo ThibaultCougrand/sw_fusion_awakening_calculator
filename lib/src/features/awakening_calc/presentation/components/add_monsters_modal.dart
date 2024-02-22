@@ -2,8 +2,10 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:sw_fusion_awakening_calculator/src/constants/app_sizes.dart';
+import 'package:sw_fusion_awakening_calculator/src/features/awakening_calc/application/providers/awakening_calc_providers.dart';
 import 'package:sw_fusion_awakening_calculator/src/features/awakening_calc/datas/monsters_datas.dart';
-import 'package:sw_fusion_awakening_calculator/src/features/awakening_calc/presentation/components/add_monsters_grid_item.dart';
+import 'package:sw_fusion_awakening_calculator/src/features/awakening_calc/domain/monster/monster_list.dart';
+import 'package:sw_fusion_awakening_calculator/src/features/awakening_calc/presentation/components/monsters_grid_item.dart';
 
 class AddMonstersModal extends ConsumerWidget {
   const AddMonstersModal({super.key});
@@ -42,10 +44,11 @@ class AddMonstersModal extends ConsumerWidget {
                           const SliverGridDelegateWithMaxCrossAxisExtent(
                         maxCrossAxisExtent: 100,
                       ),
-                      itemBuilder: (context, index) => AddMonstersGridItem(
+                      itemBuilder: (context, index) => MonstersGridItem(
                         imagePath:
                             'images/monsters/5nat/${MonstersDatas.nat5[index].formatedName}.png',
                         monster: MonstersDatas.nat5[index],
+                        isHome: false,
                       ),
                     ),
                     Padding(
@@ -64,10 +67,11 @@ class AddMonstersModal extends ConsumerWidget {
                           const SliverGridDelegateWithMaxCrossAxisExtent(
                         maxCrossAxisExtent: 100,
                       ),
-                      itemBuilder: (context, index) => AddMonstersGridItem(
+                      itemBuilder: (context, index) => MonstersGridItem(
                         imagePath:
                             'images/monsters/4nat/${MonstersDatas.nat4[index].formatedName}.png',
                         monster: MonstersDatas.nat4[index],
+                        isHome: false,
                       ),
                     ),
                   ],
@@ -82,7 +86,12 @@ class AddMonstersModal extends ConsumerWidget {
                 height: 50,
                 width: 300,
                 child: ElevatedButton.icon(
-                  onPressed: () {},
+                  onPressed: () {
+                    ref
+                        .read(monsterListProvider.notifier)
+                        .addMonsters(ref.read(monsterSelectedListProvider));
+                    Navigator.pop(context);
+                  },
                   icon: const Icon(Icons.add_rounded),
                   label: const Text("Ajouter"),
                 ),
