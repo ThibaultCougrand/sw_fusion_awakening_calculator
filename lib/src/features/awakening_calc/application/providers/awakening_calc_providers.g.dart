@@ -7,7 +7,7 @@ part of 'awakening_calc_providers.dart';
 // **************************************************************************
 
 String _$monsterSelectedListHash() =>
-    r'844fc95c4d42172a8f3b2093207b3fb7d2c4eb89';
+    r'e2930a55bbd61930611dd8b08b98e2625b22c0ad';
 
 /// See also [MonsterSelectedList].
 @ProviderFor(MonsterSelectedList)

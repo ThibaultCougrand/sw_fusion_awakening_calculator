@@ -23,8 +23,9 @@ class AddMonstersGridItem extends ConsumerWidget {
     return Stack(
       children: [
         if (number > 0)
-          Align(
-            alignment: Alignment.topRight,
+          Positioned(
+            top: 3,
+            right: 3,
             child: Container(
               height: 25,
               width: 25,
@@ -44,10 +45,15 @@ class AddMonstersGridItem extends ConsumerWidget {
             ),
           ),
         if (number > 0)
-          Align(
-            alignment: Alignment.topLeft,
+          Positioned(
+            top: 3,
+            left: 3,
             child: GestureDetector(
-              onTap: () {},
+              onTap: () {
+                ref
+                    .read(monsterSelectedListProvider.notifier)
+                    .deleteMonster(monster);
+              },
               child: Container(
                 height: 25,
                 width: 25,
@@ -68,7 +74,11 @@ class AddMonstersGridItem extends ConsumerWidget {
         Padding(
           padding: const EdgeInsets.all(10),
           child: GestureDetector(
-            onTap: () {},
+            onTap: () {
+              ref
+                  .read(monsterSelectedListProvider.notifier)
+                  .addMonster(monster);
+            },
             child: Image.asset(
               imagePath,
               cacheHeight: 80,

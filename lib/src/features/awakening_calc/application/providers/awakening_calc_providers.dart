@@ -24,10 +24,10 @@ class MonsterSelectedList extends _$MonsterSelectedList {
     state = MonsterSorts.byId(list: stateCopy).result;
   }
 
-  void deleteMonster(int id) {
+  void deleteMonster(Monster monster) {
     final stateCopy = state;
-    final index = stateCopy.where((e) => e.id == id).firstOrNull?.id;
-    if (index != null) {
+    final index = stateCopy.indexOf(monster);
+    if (!index.isNegative) {
       stateCopy.removeAt(index);
     }
     state = MonsterSorts.byId(list: stateCopy).result;
