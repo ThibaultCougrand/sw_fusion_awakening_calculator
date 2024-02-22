@@ -41,12 +41,11 @@ class AddMonstersModal extends ConsumerWidget {
                       gridDelegate:
                           const SliverGridDelegateWithMaxCrossAxisExtent(
                         maxCrossAxisExtent: 100,
-                        crossAxisSpacing: 10,
-                        mainAxisSpacing: 10,
                       ),
                       itemBuilder: (context, index) => AddMonstersGridItem(
                         imagePath:
                             'images/monsters/5nat/${MonstersDatas.nat5[index].formatedName}.png',
+                        monster: MonstersDatas.nat5[index],
                       ),
                     ),
                     Padding(
@@ -64,12 +63,11 @@ class AddMonstersModal extends ConsumerWidget {
                       gridDelegate:
                           const SliverGridDelegateWithMaxCrossAxisExtent(
                         maxCrossAxisExtent: 100,
-                        crossAxisSpacing: 10,
-                        mainAxisSpacing: 10,
                       ),
                       itemBuilder: (context, index) => AddMonstersGridItem(
                         imagePath:
                             'images/monsters/4nat/${MonstersDatas.nat4[index].formatedName}.png',
+                        monster: MonstersDatas.nat4[index],
                       ),
                     ),
                   ],
