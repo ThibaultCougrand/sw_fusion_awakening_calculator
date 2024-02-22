@@ -1,8 +1,22 @@
 import 'package:sw_fusion_awakening_calculator/src/features/awakening_calc/domain/essences.dart';
-import 'package:sw_fusion_awakening_calculator/src/features/awakening_calc/domain/monster.dart';
+import 'package:sw_fusion_awakening_calculator/src/features/awakening_calc/domain/monster/monster.dart';
 
 class MonstersDatas {
+  static List<Monster> get nat5 =>
+      MonstersDatas.datas.where((e) => e.naturalStars == 5).toList();
+  static List<Monster> get nat4 =>
+      MonstersDatas.datas.where((e) => e.naturalStars == 4).toList();
+  static List<Monster> get nat3 =>
+      MonstersDatas.datas.where((e) => e.naturalStars == 3).toList();
+  static List<Monster> get nat2 =>
+      MonstersDatas.datas.where((e) => e.naturalStars == 2).toList();
+  static Monster? getById(id) =>
+      MonstersDatas.datas.where((e) => e.id == id).firstOrNull;
+
   static List<Monster> get datas => [
+        //-------------------------------\\
+        //------------ 5 Nat ------------\\
+        //-------------------------------\\
         Monster(
           id: 1,
           naturalStars: 5,
@@ -34,7 +48,7 @@ class MonstersDatas {
         Monster(
           id: 3,
           naturalStars: 5,
-          name: "Véromos",
+          name: "Veromos",
           family: "Ifrit",
           element: MonsterElement.dark,
           essences: EssencesPackage(
@@ -115,6 +129,9 @@ class MonstersDatas {
           ),
           monstersFoodIds: [24, 25, 22, 33],
         ),
+        //-------------------------------\\
+        //------------ 4 Nat ------------\\
+        //-------------------------------\\
         Monster(
           id: 9,
           naturalStars: 4,
@@ -353,6 +370,9 @@ class MonstersDatas {
           ),
           monstersFoodIds: [82, 83, 84, 101],
         ),
+        //-------------------------------\\
+        //------------ 3 Nat ------------\\
+        //-------------------------------\\
         Monster(
           id: 26,
           naturalStars: 3,
@@ -1118,6 +1138,9 @@ class MonstersDatas {
             litMagic: 5,
           ),
         ),
+        //-------------------------------\\
+        //------------ 2 Nat ------------\\
+        //-------------------------------\\
         Monster(
           id: 85,
           naturalStars: 2,
