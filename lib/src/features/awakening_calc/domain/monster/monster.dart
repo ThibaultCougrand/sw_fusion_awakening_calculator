@@ -5,6 +5,8 @@ part 'monster.freezed.dart';
 
 @freezed
 class Monster with _$Monster {
+  Monster._();
+
   factory Monster({
     required int id,
     required int naturalStars,
@@ -14,6 +16,8 @@ class Monster with _$Monster {
     required EssencesPackage essences,
     @Default([]) List<int> monstersFoodIds,
   }) = _Monster;
+
+  String get formatedName => name.replaceAll(' ', '-').replaceAll('é', 'e');
 }
 
 enum MonsterElement {

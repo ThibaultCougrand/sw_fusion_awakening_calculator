@@ -181,7 +181,7 @@ class __$$MonsterImplCopyWithImpl<$Res>
 
 /// @nodoc
 
-class _$MonsterImpl implements _Monster {
+class _$MonsterImpl extends _Monster {
   _$MonsterImpl(
       {required this.id,
       required this.naturalStars,
@@ -190,7 +190,8 @@ class _$MonsterImpl implements _Monster {
       required this.element,
       required this.essences,
       final List<int> monstersFoodIds = const []})
-      : _monstersFoodIds = monstersFoodIds;
+      : _monstersFoodIds = monstersFoodIds,
+        super._();
 
   @override
   final int id;
@@ -246,7 +247,7 @@ class _$MonsterImpl implements _Monster {
       __$$MonsterImplCopyWithImpl<_$MonsterImpl>(this, _$identity);
 }
 
-abstract class _Monster implements Monster {
+abstract class _Monster extends Monster {
   factory _Monster(
       {required final int id,
       required final int naturalStars,
@@ -255,6 +256,7 @@ abstract class _Monster implements Monster {
       required final MonsterElement element,
       required final EssencesPackage essences,
       final List<int> monstersFoodIds}) = _$MonsterImpl;
+  _Monster._() : super._();
 
   @override
   int get id;
