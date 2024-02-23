@@ -15,11 +15,16 @@ class MonsterList extends _$MonsterList {
   void addMonsters(List<Monster> newMonsters) {
     final stateCopy = state;
     for (final newMonster in newMonsters) {
-      stateCopy.add(newMonster);
-      for (final monsterId in newMonster.monstersFoodIds) {
-        final monster = MonstersDatas.getById(monsterId);
-        if (monster != null) {
-          stateCopy.add(monster);
+      if (newMonster.naturalStars != 5 ||
+          (newMonster.naturalStars == 5 && !stateCopy.contains(newMonster))) {
+        stateCopy.add(newMonster);
+      }
+      if (newMonster.naturalStars == 4) {
+        for (final monsterId in newMonster.monstersFoodIds) {
+          final monster = MonstersDatas.getById(monsterId);
+          if (monster != null) {
+            stateCopy.add(monster);
+          }
         }
       }
     }
