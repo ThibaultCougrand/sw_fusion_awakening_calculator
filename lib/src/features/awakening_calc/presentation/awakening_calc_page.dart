@@ -1,3 +1,4 @@
+import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:google_fonts/google_fonts.dart';
@@ -40,7 +41,7 @@ class AwakeningCalcPage extends ConsumerWidget {
                   ),
                   itemBuilder: (context, index) => MonstersGridItem(
                     imagePath:
-                        'images/monsters/5nat/${nat5[index].formatedName}.png',
+                        '${(kDebugMode && kIsWeb) ? "" : "assets/"}images/monsters/5nat/${nat5[index].formatedName}.png',
                     monster: nat5[index],
                     isHome: true,
                   ),
@@ -60,7 +61,7 @@ class AwakeningCalcPage extends ConsumerWidget {
                   ),
                   itemBuilder: (context, index) => MonstersGridItem(
                     imagePath:
-                        'images/monsters/4nat/${nat4[index].formatedName}.png',
+                        '${(kDebugMode && kIsWeb) ? "" : "assets/"}images/monsters/4nat/${nat4[index].formatedName}.png',
                     monster: nat4[index],
                     isHome: true,
                   ),
@@ -80,7 +81,7 @@ class AwakeningCalcPage extends ConsumerWidget {
                   ),
                   itemBuilder: (context, index) => MonstersGridItem(
                     imagePath:
-                        'images/monsters/3nat/${nat3[index].formatedName}.png',
+                        '${(kDebugMode && kIsWeb) ? "" : "assets/"}images/monsters/3nat/${nat3[index].formatedName}.png',
                     monster: nat3[index],
                     isHome: true,
                   ),
@@ -100,7 +101,7 @@ class AwakeningCalcPage extends ConsumerWidget {
                   ),
                   itemBuilder: (context, index) => MonstersGridItem(
                     imagePath:
-                        'images/monsters/2nat/${nat2[index].formatedName}.png',
+                        '${(kDebugMode && kIsWeb) ? "" : "assets/"}images/monsters/2nat/${nat2[index].formatedName}.png',
                     monster: nat2[index],
                     isHome: true,
                   ),

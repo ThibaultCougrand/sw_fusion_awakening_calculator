@@ -1,3 +1,4 @@
+import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:sw_fusion_awakening_calculator/src/constants/app_sizes.dart';
@@ -40,7 +41,7 @@ class TotalEssencesContainer extends ConsumerWidget {
                   Row(
                     children: [
                       Image.asset(
-                        'images/essences/little_magic.jpg',
+                        '${(kDebugMode && kIsWeb) ? "" : "assets/"}images/essences/little_magic.jpg',
                         cacheHeight: 30,
                         cacheWidth: 30,
                       ),
@@ -51,7 +52,7 @@ class TotalEssencesContainer extends ConsumerWidget {
                   Row(
                     children: [
                       Image.asset(
-                        'images/essences/medium_magic.jpg',
+                        '${(kDebugMode && kIsWeb) ? "" : "assets/"}images/essences/medium_magic.jpg',
                         cacheHeight: 30,
                         cacheWidth: 30,
                       ),
@@ -62,7 +63,7 @@ class TotalEssencesContainer extends ConsumerWidget {
                   Row(
                     children: [
                       Image.asset(
-                        'images/essences/big_magic.jpg',
+                        '${(kDebugMode && kIsWeb) ? "" : "assets/"}images/essences/big_magic.jpg',
                         cacheHeight: 30,
                         cacheWidth: 30,
                       ),
@@ -80,7 +81,7 @@ class TotalEssencesContainer extends ConsumerWidget {
                   Row(
                     children: [
                       Image.asset(
-                        'images/essences/little_fire.jpg',
+                        '${(kDebugMode && kIsWeb) ? "" : "assets/"}images/essences/little_fire.jpg',
                         cacheHeight: 30,
                         cacheWidth: 30,
                       ),
@@ -91,7 +92,7 @@ class TotalEssencesContainer extends ConsumerWidget {
                   Row(
                     children: [
                       Image.asset(
-                        'images/essences/medium_fire.jpg',
+                        '${(kDebugMode && kIsWeb) ? "" : "assets/"}images/essences/medium_fire.jpg',
                         cacheHeight: 30,
                         cacheWidth: 30,
                       ),
@@ -102,7 +103,7 @@ class TotalEssencesContainer extends ConsumerWidget {
                   Row(
                     children: [
                       Image.asset(
-                        'images/essences/big_fire.jpg',
+                        '${(kDebugMode && kIsWeb) ? "" : "assets/"}images/essences/big_fire.jpg',
                         cacheHeight: 30,
                         cacheWidth: 30,
                       ),
@@ -120,7 +121,7 @@ class TotalEssencesContainer extends ConsumerWidget {
                   Row(
                     children: [
                       Image.asset(
-                        'images/essences/little_water.jpg',
+                        '${(kDebugMode && kIsWeb) ? "" : "assets/"}images/essences/little_water.jpg',
                         cacheHeight: 30,
                         cacheWidth: 30,
                       ),
@@ -131,7 +132,7 @@ class TotalEssencesContainer extends ConsumerWidget {
                   Row(
                     children: [
                       Image.asset(
-                        'images/essences/medium_water.jpg',
+                        '${(kDebugMode && kIsWeb) ? "" : "assets/"}images/essences/medium_water.jpg',
                         cacheHeight: 30,
                         cacheWidth: 30,
                       ),
@@ -142,7 +143,7 @@ class TotalEssencesContainer extends ConsumerWidget {
                   Row(
                     children: [
                       Image.asset(
-                        'images/essences/big_water.jpg',
+                        '${(kDebugMode && kIsWeb) ? "" : "assets/"}images/essences/big_water.jpg',
                         cacheHeight: 30,
                         cacheWidth: 30,
                       ),
@@ -160,7 +161,7 @@ class TotalEssencesContainer extends ConsumerWidget {
                   Row(
                     children: [
                       Image.asset(
-                        'images/essences/little_wind.jpg',
+                        '${(kDebugMode && kIsWeb) ? "" : "assets/"}images/essences/little_wind.jpg',
                         cacheHeight: 30,
                         cacheWidth: 30,
                       ),
@@ -171,7 +172,7 @@ class TotalEssencesContainer extends ConsumerWidget {
                   Row(
                     children: [
                       Image.asset(
-                        'images/essences/medium_wind.jpg',
+                        '${(kDebugMode && kIsWeb) ? "" : "assets/"}images/essences/medium_wind.jpg',
                         cacheHeight: 30,
                         cacheWidth: 30,
                       ),
@@ -182,7 +183,7 @@ class TotalEssencesContainer extends ConsumerWidget {
                   Row(
                     children: [
                       Image.asset(
-                        'images/essences/big_wind.jpg',
+                        '${(kDebugMode && kIsWeb) ? "" : "assets/"}images/essences/big_wind.jpg',
                         cacheHeight: 30,
                         cacheWidth: 30,
                       ),
@@ -200,7 +201,7 @@ class TotalEssencesContainer extends ConsumerWidget {
                   Row(
                     children: [
                       Image.asset(
-                        'images/essences/little_light.jpg',
+                        '${(kDebugMode && kIsWeb) ? "" : "assets/"}images/essences/little_light.jpg',
                         cacheHeight: 30,
                         cacheWidth: 30,
                       ),
@@ -211,7 +212,7 @@ class TotalEssencesContainer extends ConsumerWidget {
                   Row(
                     children: [
                       Image.asset(
-                        'images/essences/medium_light.jpg',
+                        '${(kDebugMode && kIsWeb) ? "" : "assets/"}images/essences/medium_light.jpg',
                         cacheHeight: 30,
                         cacheWidth: 30,
                       ),
@@ -222,7 +223,7 @@ class TotalEssencesContainer extends ConsumerWidget {
                   Row(
                     children: [
                       Image.asset(
-                        'images/essences/big_light.jpg',
+                        '${(kDebugMode && kIsWeb) ? "" : "assets/"}images/essences/big_light.jpg',
                         cacheHeight: 30,
                         cacheWidth: 30,
                       ),
@@ -240,7 +241,7 @@ class TotalEssencesContainer extends ConsumerWidget {
                   Row(
                     children: [
                       Image.asset(
-                        'images/essences/little_dark.jpg',
+                        '${(kDebugMode && kIsWeb) ? "" : "assets/"}images/essences/little_dark.jpg',
                         cacheHeight: 30,
                         cacheWidth: 30,
                       ),
@@ -251,7 +252,7 @@ class TotalEssencesContainer extends ConsumerWidget {
                   Row(
                     children: [
                       Image.asset(
-                        'images/essences/medium_dark.jpg',
+                        '${(kDebugMode && kIsWeb) ? "" : "assets/"}images/essences/medium_dark.jpg',
                         cacheHeight: 30,
                         cacheWidth: 30,
                       ),
@@ -262,7 +263,7 @@ class TotalEssencesContainer extends ConsumerWidget {
                   Row(
                     children: [
                       Image.asset(
-                        'images/essences/big_dark.jpg',
+                        '${(kDebugMode && kIsWeb) ? "" : "assets/"}images/essences/big_dark.jpg',
                         cacheHeight: 30,
                         cacheWidth: 30,
                       ),

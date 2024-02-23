@@ -1,3 +1,4 @@
+import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:google_fonts/google_fonts.dart';
@@ -46,7 +47,7 @@ class AddMonstersModal extends ConsumerWidget {
                       ),
                       itemBuilder: (context, index) => MonstersGridItem(
                         imagePath:
-                            'images/monsters/5nat/${MonstersDatas.nat5[index].formatedName}.png',
+                            '${(kDebugMode && kIsWeb) ? "" : "assets/"}images/monsters/5nat/${MonstersDatas.nat5[index].formatedName}.png',
                         monster: MonstersDatas.nat5[index],
                         isHome: false,
                       ),
@@ -69,7 +70,7 @@ class AddMonstersModal extends ConsumerWidget {
                       ),
                       itemBuilder: (context, index) => MonstersGridItem(
                         imagePath:
-                            'images/monsters/4nat/${MonstersDatas.nat4[index].formatedName}.png',
+                            '${(kDebugMode && kIsWeb) ? "" : "assets/"}images/monsters/4nat/${MonstersDatas.nat4[index].formatedName}.png',
                         monster: MonstersDatas.nat4[index],
                         isHome: false,
                       ),
